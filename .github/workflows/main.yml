@@ -1,5 +1,4 @@
 name: CI-ML-Pipeline
-
 on:
   push:
     branches: [ main ]
@@ -32,7 +31,10 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      # On laisse tourner le pipeline complet
       - name: Run Data and ML Pipeline
+        env:
+          SAMPLE_N: 10000  # optionnel si tu as ajouté ce paramètre dans load_data.py
         run: |
           python src/load_data.py
           python src/preprocess.py
